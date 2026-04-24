@@ -1490,11 +1490,27 @@ h3 { font-size: clamp(1rem, 2vw, 1.2rem);   font-weight: 700; }
 
   /* Products */
   .products-grid { grid-template-columns: repeat(2, 1fr); gap: var(--sp-3); }
-  .card-body     { padding: var(--sp-3); }
-  .card-name     { font-size: 0.85rem; }
-  .price-main    { font-size: 0.95rem; }
-  .card-actions  { gap: var(--sp-1); }
-  .card-actions .btn { padding: 7px 10px; font-size: 0.78rem; }
+  .card-body     { padding: var(--sp-3); gap: 5px; }
+  .card-name     { font-size: 0.84rem; }
+  .card-specs    { font-size: 0.72rem; }
+  .price-main    { font-size: 0.92rem; }
+
+  /* Card action buttons — icon-only on mobile to save space */
+  .card-actions  { gap: var(--sp-1); padding-top: var(--sp-2); }
+  .card-actions .btn.btn-sm {
+    flex: 1;
+    padding: 9px 6px;
+    min-width: 0;
+    border-radius: var(--r-sm);
+    justify-content: center;
+  }
+  .card-actions .btn.btn-sm .btn-label { display: none; }
+  .card-actions .btn.btn-sm i { font-size: 1rem; margin: 0; }
+  .wish-btn {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
 
   /* Shop */
   .shop-layout { flex-direction: column; padding-block: var(--sp-4) var(--sp-7); }
@@ -1520,6 +1536,8 @@ h3 { font-size: clamp(1rem, 2vw, 1.2rem);   font-weight: 700; }
   .cart-item-total      { grid-column: 1; grid-row: 3; font-size: 0.9rem; }
   .cart-remove          { grid-column: 2; grid-row: 3; justify-self: end; }
   .cart-summary         { position: static; }
+  /* Cart summary buttons full-width and properly sized */
+  .cart-summary .btn    { padding: 14px 20px; font-size: 1rem; }
 
   /* Product detail */
   .product-detail { grid-template-columns: 1fr; }
@@ -1533,19 +1551,35 @@ h3 { font-size: clamp(1rem, 2vw, 1.2rem);   font-weight: 700; }
   .why-grid        { grid-template-columns: 1fr; }
   .products-grid   { grid-template-columns: repeat(2, 1fr); gap: var(--sp-2); }
 
-  .hero-btns { flex-direction: column; }
+  /* Hero buttons — stack full width */
+  .hero-btns { flex-direction: column; gap: var(--sp-2); }
   .hero-btns .btn { width: 100%; justify-content: center; }
   .hero-trust { gap: var(--sp-3); }
 
-  .product-actions { flex-direction: column; align-items: stretch; }
-  .product-actions .btn,
-  .product-actions .qty-row { width: 100%; justify-content: center; }
-  .wish-btn-lg { align-self: flex-start; }
+  /* Product detail actions — clean vertical stack */
+  .product-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--sp-2);
+  }
+  .product-actions .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 13px 20px;
+    font-size: 0.95rem;
+  }
+  .product-actions .qty-row {
+    width: 100%;
+    justify-content: center;
+  }
+  .wish-btn-lg { align-self: center; }
 
-  .modal { padding: var(--sp-5) var(--sp-4); }
-
+  /* Cart buttons */
   .cart-item-total { font-size: 0.85rem; }
-  .card-actions .btn { font-size: 0.75rem; padding: 6px 8px; }
+  .full-btn { padding: 13px 20px; font-size: 0.95rem; }
+
+  /* Modal */
+  .modal { padding: var(--sp-5) var(--sp-4); }
 
   .footer-grid { grid-template-columns: 1fr; }
   .testimonials-grid { grid-template-columns: 1fr; }
