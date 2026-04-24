@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ubu Computers & Gadget Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><i class="fas fa-laptop"></i></span>
+        <span class="logo-text">Ubu <span class="accent">Computers</span></span>
+      </a>
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="Search laptops..." autocomplete="off" />
+        <button onclick="performSearch()"><i class="fas fa-search"></i></button>
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <a href="wishlist.html" class="nav-icon" title="Wishlist">
+          <i class="fas fa-heart"></i>
+          <span class="badge" id="wishlistBadge">0</span>
+        </a>
+        <a href="cart.html" class="nav-icon" title="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge" id="cartBadge">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="shop.html?cat=apple">Apple</a>
+      <a href="shop.html?cat=gaming">Gaming</a>
+      <a href="shop.html?cat=business">Business</a>
+      <a href="shop.html?cat=student">Student</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🇳🇬 Nigeria's #1 Laptop Store</div>
+      <h1>Premium Laptops.<br /><span class="accent">Delivered Nationwide.</span></h1>
+      <p>Original MacBooks, Gaming Rigs, Business Laptops & More — All at the best prices in Nigeria.</p>
+      <div class="hero-btns">
+        <a href="shop.html" class="btn btn-primary">Shop Now</a>
+        <a href="shop.html?cat=apple" class="btn btn-outline">View MacBooks</a>
+      </div>
+      <div class="hero-trust">
+        <span><i class="fas fa-shield-alt"></i> 100% Original</span>
+        <span><i class="fas fa-truck"></i> Nationwide Delivery</span>
+        <span><i class="fas fa-headset"></i> 24/7 Support</span>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=700&q=80" alt="MacBook Pro" />
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section categories-section">
+    <div class="container">
+      <h2 class="section-title">Shop by Category</h2>
+      <div class="categories-grid">
+        <a href="shop.html?cat=apple" class="category-card">
+          <img src="https://images.unsplash.com/photo-1611186871525-9c4a1e5e7b5e?w=400&q=80" alt="Apple" />
+          <div class="cat-overlay"><i class="fab fa-apple"></i><span>Apple MacBooks</span></div>
+        </a>
+        <a href="shop.html?cat=gaming" class="category-card">
+          <img src="https://images.unsplash.com/photo-1593640408182-31c228b2b7e8?w=400&q=80" alt="Gaming" />
+          <div class="cat-overlay"><i class="fas fa-gamepad"></i><span>Gaming Laptops</span></div>
+        </a>
+        <a href="shop.html?cat=business" class="category-card">
+          <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80" alt="Business" />
+          <div class="cat-overlay"><i class="fas fa-briefcase"></i><span>Business Laptops</span></div>
+        </a>
+        <a href="shop.html?cat=student" class="category-card">
+          <img src="https://images.unsplash.com/photo-1588702547919-26089e690ecc?w=400&q=80" alt="Student" />
+          <div class="cat-overlay"><i class="fas fa-graduation-cap"></i><span>Student Laptops</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLASH DEALS -->
+  <section class="section flash-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title"><i class="fas fa-bolt" style="color:#f59e0b"></i> Flash Deals</h2>
+        <div class="countdown" id="countdown"></div>
+      </div>
+      <div class="products-grid" id="flashDeals"></div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Featured Laptops</h2>
+        <a href="shop.html" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="products-grid" id="featuredProducts"></div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="section why-section">
+    <div class="container">
+      <h2 class="section-title">Why Choose Ubu Computers?</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-certificate"></i></div>
+          <h3>100% Original Products</h3>
+          <p>Every laptop is verified authentic. No clones, no refurbs unless stated.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-truck"></i></div>
+          <h3>Nationwide Delivery</h3>
+          <p>We deliver to all 36 states in Nigeria. Lagos, Abuja, PH, Kano — everywhere.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Secure Purchase</h3>
+          <p>Your order is safe with us. Pay on delivery available in Lagos & Abuja.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-headset"></i></div>
+          <h3>Expert Support</h3>
+          <p>Our tech team is available 7 days a week to help you choose the right laptop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials-section">
+    <div class="container">
+      <h2 class="section-title">What Our Customers Say</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Got my MacBook Air M2 delivered to Abuja in 2 days. Sealed box, original receipt. Ubu is the real deal!"</p>
+          <div class="reviewer"><img src="https://i.pravatar.cc/50?img=1" alt="Chidi" /><span>Chidi O. — Abuja</span></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Best laptop store in Nigeria. Bought a Lenovo Legion for gaming and it's been amazing. Fast delivery to PH!"</p>
+          <div class="reviewer"><img src="https://i.pravatar.cc/50?img=5" alt="Amaka" /><span>Amaka N. — Port Harcourt</span></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Ordered a Dell XPS for my business. Arrived well packaged. Customer service was very responsive on WhatsApp."</p>
+          <div class="reviewer"><img src="https://i.pravatar.cc/50?img=8" alt="Emeka" /><span>Emeka A. — Lagos</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><i class="fas fa-laptop"></i> Ubu <span class="accent">Computers</span></div>
+          <p>Nigeria's trusted laptop store. Original products, nationwide delivery, expert support.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="cart.html">Cart</a>
+          <a href="wishlist.html">Wishlist</a>
+        </div>
+        <div class="footer-links">
+          <h4>Categories</h4>
+          <a href="shop.html?cat=apple">Apple MacBooks</a>
+          <a href="shop.html?cat=gaming">Gaming Laptops</a>
+          <a href="shop.html?cat=business">Business Laptops</a>
+          <a href="shop.html?cat=student">Student Laptops</a>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact Us</h4>
+          <p><i class="fas fa-phone"></i> +234 800 UBU COMP</p>
+          <p><i class="fab fa-whatsapp"></i> +234 812 345 6789</p>
+          <p><i class="fas fa-envelope"></i> hello@ubucomputers.ng</p>
+          <p><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Ubu Computers & Gadget Store. All rights reserved.</p>
+        <p>🇳🇬 Proudly Nigerian</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/2348123456789?text=Hello%20Ubu%20Computers%2C%20I%20want%20to%20buy%20a%20laptop" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

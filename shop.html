@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — Ubu Computers & Gadget Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><i class="fas fa-laptop"></i></span>
+        <span class="logo-text">Ubu <span class="accent">Computers</span></span>
+      </a>
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="Search laptops..." autocomplete="off" />
+        <button onclick="performSearch()"><i class="fas fa-search"></i></button>
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <a href="wishlist.html" class="nav-icon" title="Wishlist">
+          <i class="fas fa-heart"></i>
+          <span class="badge" id="wishlistBadge">0</span>
+        </a>
+        <a href="cart.html" class="nav-icon" title="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge" id="cartBadge">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="shop.html" class="active">Shop</a>
+      <a href="shop.html?cat=apple">Apple</a>
+      <a href="shop.html?cat=gaming">Gaming</a>
+      <a href="shop.html?cat=business">Business</a>
+      <a href="shop.html?cat=student">Student</a>
+    </div>
+  </nav>
+
+  <div class="shop-layout container">
+    <!-- SIDEBAR FILTERS -->
+    <aside class="shop-sidebar" id="shopSidebar">
+      <div class="filter-header">
+        <h3>Filters</h3>
+        <button onclick="clearFilters()" class="clear-btn">Clear All</button>
+      </div>
+
+      <div class="filter-group">
+        <h4>Brand</h4>
+        <label><input type="checkbox" name="brand" value="apple" onchange="applyFilters()" /> Apple</label>
+        <label><input type="checkbox" name="brand" value="lenovo" onchange="applyFilters()" /> Lenovo</label>
+        <label><input type="checkbox" name="brand" value="hp" onchange="applyFilters()" /> HP</label>
+        <label><input type="checkbox" name="brand" value="dell" onchange="applyFilters()" /> Dell</label>
+      </div>
+
+      <div class="filter-group">
+        <h4>Price Range (₦)</h4>
+        <label><input type="radio" name="price" value="0-500000" onchange="applyFilters()" /> Under ₦500,000</label>
+        <label><input type="radio" name="price" value="500000-1000000" onchange="applyFilters()" /> ₦500k – ₦1M</label>
+        <label><input type="radio" name="price" value="1000000-2000000" onchange="applyFilters()" /> ₦1M – ₦2M</label>
+        <label><input type="radio" name="price" value="2000000-99999999" onchange="applyFilters()" /> Above ₦2M</label>
+      </div>
+
+      <div class="filter-group">
+        <h4>RAM</h4>
+        <label><input type="checkbox" name="ram" value="8GB" onchange="applyFilters()" /> 8GB</label>
+        <label><input type="checkbox" name="ram" value="16GB" onchange="applyFilters()" /> 16GB</label>
+        <label><input type="checkbox" name="ram" value="32GB" onchange="applyFilters()" /> 32GB</label>
+        <label><input type="checkbox" name="ram" value="64GB" onchange="applyFilters()" /> 64GB</label>
+      </div>
+
+      <div class="filter-group">
+        <h4>Category</h4>
+        <label><input type="checkbox" name="cat" value="apple" onchange="applyFilters()" /> Apple</label>
+        <label><input type="checkbox" name="cat" value="gaming" onchange="applyFilters()" /> Gaming</label>
+        <label><input type="checkbox" name="cat" value="business" onchange="applyFilters()" /> Business</label>
+        <label><input type="checkbox" name="cat" value="student" onchange="applyFilters()" /> Student</label>
+      </div>
+    </aside>
+
+    <!-- MAIN SHOP CONTENT -->
+    <main class="shop-main">
+      <div class="shop-toolbar">
+        <div class="results-count" id="resultsCount">Showing all products</div>
+        <div class="sort-row">
+          <button class="filter-toggle-btn" onclick="toggleSidebar()"><i class="fas fa-sliders-h"></i> Filters</button>
+          <select id="sortSelect" onchange="applyFilters()">
+            <option value="default">Sort: Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="products-grid" id="shopGrid"></div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2025 Ubu Computers & Gadget Store. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/2348123456789" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>
