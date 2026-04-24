@@ -135,10 +135,10 @@ function productCard(p) {
           ${p.oldPrice ? `<span class="price-old">${fmt(p.oldPrice)}</span>` : ''}
         </div>
         <div class="card-actions">
-          <button class="btn btn-primary btn-sm" onclick="addToCart(${p.id})" ${!p.stock ? 'disabled' : ''} aria-label="Add ${p.name} to cart">
-            <i class="fas fa-cart-plus"></i><span class="btn-label"> Add to Cart</span>
+          <button class="btn btn-primary" onclick="addToCart(${p.id})" ${!p.stock ? 'disabled' : ''} aria-label="Add to cart">
+            <i class="fas fa-cart-plus"></i><span class="btn-label">Add to Cart</span>
           </button>
-          <button class="wish-btn ${wishlisted ? 'active' : ''}" data-id="${p.id}" onclick="toggleWishlist(${p.id})" aria-label="${wishlisted ? 'Remove from' : 'Add to'} wishlist">
+          <button class="wish-btn ${wishlisted ? 'active' : ''}" data-id="${p.id}" onclick="toggleWishlist(${p.id})" aria-label="Wishlist">
             <i class="fas fa-heart"></i>
           </button>
         </div>

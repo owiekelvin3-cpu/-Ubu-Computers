@@ -683,23 +683,44 @@ h3 { font-size: clamp(1rem, 2vw, 1.2rem);   font-weight: 700; }
 
 .card-actions {
   display: flex;
-  gap: var(--sp-2);
+  flex-direction: row;
+  gap: 8px;
   margin-top: auto;
-  padding-top: var(--sp-3);
+  padding-top: 12px;
+  align-items: stretch;
 }
-.card-actions .btn { flex: 1; min-width: 0; }
 
+/* The Add to Cart button */
+.card-actions .btn {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  gap: 6px;
+  line-height: 1;
+}
+
+/* Wishlist heart button */
 .wish-btn {
-  width: 38px; height: 38px;
-  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 8px;
   border: 1.5px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--text3);
   font-size: 0.9rem;
-  flex-shrink: 0;
   transition: all var(--ease);
+  background: none;
+  cursor: pointer;
 }
 .wish-btn:hover,
 .wish-btn.active {
@@ -707,6 +728,9 @@ h3 { font-size: clamp(1rem, 2vw, 1.2rem);   font-weight: 700; }
   border-color: var(--danger);
   color: var(--danger);
 }
+
+/* btn-label always visible — no hiding tricks */
+.btn-label { display: inline; }
 
 /* ── 11. WHY SECTION ─────────────────────────────────────────────────────── */
 .why-section { background: var(--bg2); }
@@ -1488,29 +1512,19 @@ h3 { font-size: clamp(1rem, 2vw, 1.2rem);   font-weight: 700; }
   .footer-grid       { grid-template-columns: 1fr; gap: var(--sp-5); }
   .footer-bottom     { flex-direction: column; text-align: center; }
 
-  /* Products */
-  .products-grid { grid-template-columns: repeat(2, 1fr); gap: var(--sp-3); }
-  .card-body     { padding: var(--sp-3); gap: 5px; }
-  .card-name     { font-size: 0.84rem; }
-  .card-specs    { font-size: 0.72rem; }
-  .price-main    { font-size: 0.92rem; }
+  /* Products — 2-col grid, compact cards */
+  .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .card-body     { padding: 10px; gap: 3px; }
+  .card-name     { font-size: 0.8rem; }
+  .card-specs    { font-size: 0.68rem; }
+  .price-main    { font-size: 0.85rem; }
+  .card-rating   { font-size: 0.7rem; }
 
-  /* Card action buttons — icon-only on mobile to save space */
-  .card-actions  { gap: var(--sp-1); padding-top: var(--sp-2); }
-  .card-actions .btn.btn-sm {
-    flex: 1;
-    padding: 9px 6px;
-    min-width: 0;
-    border-radius: var(--r-sm);
-    justify-content: center;
-  }
-  .card-actions .btn.btn-sm .btn-label { display: none; }
-  .card-actions .btn.btn-sm i { font-size: 1rem; margin: 0; }
-  .wish-btn {
-    width: 36px;
-    height: 36px;
-    flex-shrink: 0;
-  }
+  /* Card actions — same row layout, just tighter */
+  .card-actions        { gap: 6px; padding-top: 8px; }
+  .card-actions .btn   { height: 36px; font-size: 0.72rem; gap: 4px; padding: 0 6px; }
+  .card-actions .btn i { font-size: 0.72rem; }
+  .wish-btn            { width: 36px; height: 36px; font-size: 0.8rem; }
 
   /* Shop */
   .shop-layout { flex-direction: column; padding-block: var(--sp-4) var(--sp-7); }
@@ -1549,14 +1563,14 @@ h3 { font-size: clamp(1rem, 2vw, 1.2rem);   font-weight: 700; }
 @media (max-width: 480px) {
   .categories-grid { grid-template-columns: repeat(2, 1fr); gap: var(--sp-2); }
   .why-grid        { grid-template-columns: 1fr; }
-  .products-grid   { grid-template-columns: repeat(2, 1fr); gap: var(--sp-2); }
+  .products-grid   { grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
 
-  /* Hero buttons — stack full width */
+  /* Hero buttons */
   .hero-btns { flex-direction: column; gap: var(--sp-2); }
   .hero-btns .btn { width: 100%; justify-content: center; }
   .hero-trust { gap: var(--sp-3); }
 
-  /* Product detail actions — clean vertical stack */
+  /* Product detail page actions */
   .product-actions {
     flex-direction: column;
     align-items: stretch;
@@ -1565,34 +1579,33 @@ h3 { font-size: clamp(1rem, 2vw, 1.2rem);   font-weight: 700; }
   .product-actions .btn {
     width: 100%;
     justify-content: center;
-    padding: 13px 20px;
+    padding: 14px 20px;
     font-size: 0.95rem;
   }
-  .product-actions .qty-row {
-    width: 100%;
-    justify-content: center;
-  }
+  .product-actions .qty-row { width: 100%; justify-content: center; }
   .wish-btn-lg { align-self: center; }
 
-  /* Cart buttons */
+  /* Cart */
   .cart-item-total { font-size: 0.85rem; }
-  .full-btn { padding: 13px 20px; font-size: 0.95rem; }
+  .cart-summary .btn { padding: 14px 20px; font-size: 0.95rem; }
 
-  /* Modal */
   .modal { padding: var(--sp-5) var(--sp-4); }
-
   .footer-grid { grid-template-columns: 1fr; }
   .testimonials-grid { grid-template-columns: 1fr; }
 }
 
 /* ── 22. RESPONSIVE — 360px (Very Small Mobile) ──────────────────────────── */
 @media (max-width: 360px) {
-  .products-grid { grid-template-columns: 1fr; }
+  .products-grid   { grid-template-columns: 1fr 1fr; }
   .categories-grid { grid-template-columns: 1fr 1fr; }
-  .hero h1 { font-size: 1.7rem; }
-  .logo-text { font-size: 1rem; }
-  .nav-actions { gap: 2px; }
-  .theme-toggle, .nav-icon { width: 34px; height: 34px; }
+  .card-actions .btn { font-size: 0.65rem; padding: 0 4px; gap: 3px; }
+  .card-actions .btn i { font-size: 0.65rem; }
+  .wish-btn { width: 32px; height: 32px; }
+  .hero h1      { font-size: 1.7rem; }
+  .logo-text    { font-size: 1rem; }
+  .nav-actions  { gap: 2px; }
+  .theme-toggle,
+  .nav-icon     { width: 34px; height: 34px; }
 }
 
 /* ── 23. UTILITIES ───────────────────────────────────────────────────────── */
